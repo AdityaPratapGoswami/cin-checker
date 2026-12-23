@@ -33,7 +33,7 @@ Also stress-tested on the logic:
 
 | ID | Requirement | Result | Note |
 |---|---|---|---|
-| R17 | Copy into Excel | Pass, with one gap | The copied text has one row for each number and one column for each field. Not yet pasted into Excel itself |
+| R17 | Copy into Excel | Pass, with one gap | The copied text has one row for each number and one column for each field. Pasted into a spreadsheet by hand and worked. Not yet tried in Microsoft Excel itself |
 | R18 | Link to the FileSure page | Not built | It is a Could. Company pages asked for a human check, so we could not confirm that a link works without the company name |
 
 ## Quality rules
@@ -48,10 +48,14 @@ Also stress-tested on the logic:
 | Dates | Uses today's date | Pass | Checked with 2026 and 2031 as today |
 | Colour | Never the only signal | Pass | Each result has a word and an icon |
 
+## Done by hand, 23 Dec 2026
+
+- Tried on a real phone over Wi-Fi. Worked.
+- Pasted the copied results into a spreadsheet. Worked.
+
 ## Still to do by hand
 
-- Try it on a real phone.
-- Paste the copied results into Excel.
+- Paste the copied results into Microsoft Excel itself.
 - Open it in real Safari and in Firefox. Page tests in Safari's engine (WebKit): 37 of 39 passed. The other two use the Tab key, which skips buttons in Safari by default. Option and Tab reaches every button.
 - Ask someone who has never seen it to check a list.
 - Open the live link in a private window.

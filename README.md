@@ -6,7 +6,9 @@ A take-home project by Aditya Pratap Goswami. Not an official FileSure product.
 
 ## Try it
 
-Double-click `index.html`. There is nothing to install or build.
+**Live page:** https://adityapratapgoswami.github.io/cin-checker/
+
+Or download the folder and double-click `index.html`. There is nothing to install or build.
 
 ## What each file does
 

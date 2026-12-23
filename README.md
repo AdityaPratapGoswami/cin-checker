@@ -22,6 +22,7 @@ Or download the folder and double-click `index.html`. There is nothing to instal
 | `index.html` | The page structure |
 | `fonts/` | Geist and Geist Mono, with their licence |
 | `tests/logic.test.js` | Every logic test in `docs/TESTS.md`, plus one for each code |
+| `tests/tester.js` | Tests grouped by kind of input. Each names its input, expected result and PRD requirement |
 | `tests/page_test.py` | The whole-page tests, in a real browser |
 | `CHECKS.md` | Results against the PRD |
 | `docs/` | The PRD, the test list, and the research behind the rules |
@@ -30,6 +31,7 @@ Or download the folder and double-click `index.html`. There is nothing to instal
 
 ```
 node tests/logic.test.js
+node tests/tester.js
 
 pip install playwright && playwright install chromium
 python tests/page_test.py

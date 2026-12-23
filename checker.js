@@ -45,7 +45,7 @@
 
   // ---------------------------------------------------------------- cleaning
 
-  var HIDDEN = "\\u00AD\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\uFEFF";
+  var HIDDEN = "\\u00AD\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\u2066-\\u2069\\uFEFF";
   var HIDDEN_ALL = new RegExp("[" + HIDDEN + "]", "g");
   var DASHES = /[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g;
   var EDGE_START = new RegExp("^[\\s" + HIDDEN + "\"'`\u201C\u201D\u2018\u2019(\\[]+");
@@ -215,6 +215,9 @@
     var spaced = words.length > 1;
     var whole = make(identify(joined, spaced), joined, body, from + start, from + end, spaced);
 
+    // Where the whole cell sits. Text that is not a number is shown from here, brackets and quotes included.
+    whole.cell = [from, from + raw.length];
+
     // One number, or one number with spaces inside it (D2).
     if (!spaced || CIN_SHAPE.test(joined) || LLPIN_SHAPE.test(joined)) return [whole];
 
@@ -282,6 +285,7 @@
         // "Infosys Limited, Bangalore" is one name, not two.
         if (side && lastName) {
           lastName.end = x.end;
+          if (lastName.cell && x.cell) lastName.cell[1] = x.cell[1];
           lastName.original = text.slice(lastName.start, x.end).replace(HIDDEN_ALL, "").trim();
           return;
         }
@@ -308,15 +312,18 @@
       if (isLetter(s[i]) || isDigit(s[i])) { at.push(i); bare += s[i]; } else odd.push(i);
     }
     at.push(s.length);
+    // Offer to remove symbols only if that leaves a valid CIN. Otherwise a symbol replaced a real character.
+    var cleanFix = odd.length && CIN_SHAPE.test(bare) && !checkCin(bare, today).problems.length
+      ? { label: odd.length > 1 ? "Remove the symbols" : "Remove it", value: bare } : null;
     odd.forEach(function (i, n) {
       if (n && odd[n - 1] === i - 1) return; // Report a run of symbols once.
       problems.push({ start: i, end: i + 1, title: "Position " + (i + 1) + " is \"" + s[i] + "\". A CIN has only letters and digits.",
-        detail: "", fix: { label: odd.length > 1 ? "Remove the symbols" : "Remove it", value: bare } });
+        detail: "", fix: cleanFix });
     });
     if (odd.length > 1) problems.splice(0, problems.length, {
       marks: odd, start: odd[0], end: odd[0] + 1,
       title: "This has symbols in it. A CIN has only letters and digits.", detail: "",
-      fix: { label: "Remove the symbols", value: bare } });
+      fix: cleanFix });
 
     var parts = alignToCin(bare).parts, ok = {};
     PARTS.forEach(function (def, n) {
@@ -472,7 +479,8 @@
 
   function checkText(text, today) {
     today = today || new Date();
-    var read = readText(String(text == null ? "" : text));
+    text = String(text == null ? "" : text);
+    var read = readText(text);
     var firstLine = new Map(), counts = { total: 0, valid: 0, invalid: 0, warnings: 0, duplicates: 0 };
 
     var results = read.items.map(function (item) {
@@ -485,7 +493,8 @@
         var l = checkLlpin(item.value);
         r.value = l.value; r.problems = l.problems; r.notes = l.notes; r.facts = l.facts;
       } else {
-        r.kind = "other"; r.value = item.original;
+        r.kind = "other";
+        r.value = item.cell ? text.slice(item.cell[0], item.cell[1]).replace(HIDDEN_ALL, "").trim() : item.original;
         var why = explainOther(item);
         r.problems = [{ start: 0, end: 0, title: why.title, detail: why.detail, fix: null }];
       }

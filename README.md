@@ -10,6 +10,10 @@ A take-home project by Aditya Pratap Goswami. Not an official FileSure product.
 
 Or download the folder and double-click `index.html`. There is nothing to install or build.
 
+## AI chats
+
+My Claude Code chat for this project is in **[ai-chats/](ai-chats/)**.
+
 ## What each file does
 
 | File | Job |
@@ -25,6 +29,7 @@ Or download the folder and double-click `index.html`. There is nothing to instal
 | `tests/tester.js` | Tests grouped by kind of input. Each names its input, expected result and PRD requirement |
 | `tests/page_test.py` | The whole-page tests, in a real browser |
 | `CHECKS.md` | Results against the PRD |
+| `ai-chats/` | My Claude Code chat for this project |
 | `docs/` | The PRD, the test list, and the research behind the rules |
 
 ## Run the tests

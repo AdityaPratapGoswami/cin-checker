@@ -47,6 +47,16 @@ with sync_playwright() as p:
     pg = new()
     ok("P1", "First visit: headline, box and example, no error", pg.is_visible("h1") and pg.is_visible("#example") and pg.inner_text("#emptyHint") == "" and not pg.is_visible("#results"))
     shot(pg, "1280-empty")
+    # The hero effect: follows the mouse, rests when the mouse rests, and goes away with results
+    spot = """(() => { const e = document.querySelector('.spotlight'), c = getComputedStyle(e); return [c.display, e.style.getPropertyValue('--x'), e.checkVisibility()] })()"""
+    pg.evaluate("(() => { window.frames_ = 0; const r = window.requestAnimationFrame; window.requestAnimationFrame = f => { window.frames_++; return r(f) } })()")
+    pg.mouse.move(150, 480); pg.wait_for_timeout(100); moved = pg.evaluate(spot); used = pg.evaluate("window.frames_")
+    pg.wait_for_timeout(400); idle = pg.evaluate("window.frames_") - used
+    ok("Hero", "Spotlight follows the mouse, and does nothing while it is still", moved == ["block", "150px", True] and used >= 1 and idle == 0, f"{idle} updates while still")
+    for name, opts in {"reduced motion": {"reduced_motion": "reduce"}, "touch": {"has_touch": True, "is_mobile": True}}.items():
+        if name == "touch" and browser.browser_type.name == "firefox": continue
+        c2 = browser.new_context(viewport={"width": 360, "height": 740}, **opts); q = c2.new_page(); q.goto(URL); q.mouse.move(150, 480); q.wait_for_timeout(100)
+        ok("Hero", f"No spotlight with {name}, background still shown", q.evaluate(spot)[:2] == ["none", ""] and q.is_visible(".marks")); c2.close()
     pg.click("#check")
     color = pg.evaluate("getComputedStyle(document.getElementById('emptyHint')).color")
     ok("P2", "Check with an empty box: friendly prompt, not red", "Paste at least one CIN or LLPIN" in pg.inner_text("#emptyHint") and color == "rgb(25, 40, 57)" and pg.is_visible("#example"))
@@ -126,6 +136,11 @@ with sync_playwright() as p:
         ok("P12", f"No sideways scroll or cut-off text in any state at {s} px", not bad, "; ".join(bad) or f"{len(states)+1} states")
         ok("P12", f"Every button is at least 44 px at {s} px", not small, "; ".join(set(small)))
         q.close()
+
+    pg = new(); paste(pg, "\n".join([V1] * 10000)); pg.evaluate("(() => { window.frames_ = 0; const r = window.requestAnimationFrame; window.requestAnimationFrame = f => { window.frames_++; return r(f) } })()")
+    for i in range(20): pg.mouse.move(400 + i * 20, 400)
+    pg.wait_for_timeout(100)
+    ok("Hero", "Gone, with no work on mouse moves, once there are results", not pg.is_visible(".hero-effect") and pg.evaluate("window.frames_") == 0)
 
     # P13: keyboard only
     pg = new(); reached = []

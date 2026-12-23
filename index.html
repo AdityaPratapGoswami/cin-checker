@@ -9,6 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a860b9'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hero-effect.css">
 </head>
 <body data-view="start">
 
@@ -18,6 +19,7 @@
 </header>
 
 <main>
+  <div class="hero-effect" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i><i class="glow c"></i><i class="glow d"></i><i class="marks"></i><i class="spotlight"></i></div>
   <div class="hero">
     <h1>Find the wrong CIN, <span class="accent">and see why.</span></h1>
     <p>Paste one number or a whole list of CINs and LLPINs. You will see what each one means, and exactly what to fix in the wrong ones.</p>
@@ -78,5 +80,6 @@
 <script src="codes.js"></script>
 <script src="checker.js"></script>
 <script src="app.js"></script>
+<script src="hero-effect.js"></script>
 </body>
 </html>

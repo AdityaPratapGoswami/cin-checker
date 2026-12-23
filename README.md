@@ -18,6 +18,7 @@ Or download the folder and double-click `index.html`. There is nothing to instal
 | `checker.js` | The checking logic. Text goes in, results come out. It knows nothing about the page |
 | `app.js` | The page: reads the box, calls the checker, draws the results |
 | `styles.css` | The look. Design tokens from filesure.in are at the top |
+| `hero-effect.css`, `hero-effect.js` | The first-screen background and mouse spotlight. To turn them off, delete the `hero-effect` line in `index.html` |
 | `index.html` | The page structure |
 | `fonts/` | Geist and Geist Mono, with their licence |
 | `tests/logic.test.js` | Every logic test in `docs/TESTS.md`, plus one for each code |

@@ -1,6 +1,6 @@
 # Checks against the PRD
 
-Run on 22 Dec 2026 in Chrome. Logic: 157 of 157 passed. Page: 39 of 39 passed.
+Run on 22 Dec 2026 in Chrome. Logic: 157 of 157 passed. Page: 43 of 43 passed on 23 Dec, in Chrome and in Safari's engine (WebKit).
 
 Also stress-tested on the logic:
 
@@ -56,7 +56,7 @@ Also stress-tested on the logic:
 ## Still to do by hand
 
 - Paste the copied results into Microsoft Excel itself.
-- Open it in real Safari and in Firefox. Page tests in Safari's engine (WebKit): 37 of 39 passed. The other two use the Tab key, which skips buttons in Safari by default. Option and Tab reaches every button.
+- Open it in real Safari and in Firefox. Page tests pass in Safari's engine (WebKit), using Option and Tab, since Safari's Tab key skips buttons by default.
 - Ask someone who has never seen it to check a list.
 - Open the live link in a private window.
 
@@ -260,4 +260,8 @@ IDs starting with Q cover the name column rule and other extra cases. P tests be
 | Privacy | Nothing sent anywhere: only the page's own files are loaded | Pass |
 | Privacy | The browser blocks the page from sending data | Pass |
 | Errors | No errors in the browser console | Pass |
+| Hero | Spotlight follows the mouse, and does nothing while it is still | Pass |
+| Hero | No spotlight with reduced motion, background still shown | Pass |
+| Hero | No spotlight on touch screens, background still shown | Pass |
+| Hero | Gone, with no work on mouse moves, once there are results | Pass |
 | File | Also works by double-clicking index.html | Pass |
